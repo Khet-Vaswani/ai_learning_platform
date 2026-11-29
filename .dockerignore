@@ -1,0 +1,14 @@
+.git
+.github
+.claude
+.vscode
+venv
+__pycache__
+**/__pycache__
+*.pyc
+.env
+.env.*
+!.env.example
+temp_audio
+*.log
+ai models

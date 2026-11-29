@@ -1,0 +1,39 @@
+# One-command local setup:  docker compose up --build
+# Then open http://localhost:8000
+# API keys (GEMINI_API_KEY, GROQ_API_KEY, YOUTUBE_API_KEY, ...) are read from your .env file.
+
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: ai_learning_platform
+      MYSQL_USER: studywise
+      MYSQL_PASSWORD: studywise
+      MYSQL_ROOT_PASSWORD: studywise-root
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-ustudywise", "-pstudywise"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_USER: studywise
+      DB_PASSWORD: studywise
+      DB_NAME: ai_learning_platform
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

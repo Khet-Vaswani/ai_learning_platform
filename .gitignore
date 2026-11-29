@@ -17,3 +17,6 @@ ENV/
 # Temporary files
 temp_audio/
 *.log
+
+# Evaluation transcript cache (third-party content)
+eval/.cache/

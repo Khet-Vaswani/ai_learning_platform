@@ -1,5 +1,7 @@
 # StudyWise — AI-Powered Personalized Learning Platform
 
+[![CI](https://github.com/Khet-Vaswani/ai_learning_platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Khet-Vaswani/ai_learning_platform/actions/workflows/ci.yml)
+
 StudyWise turns educational YouTube videos into a personalized learning experience. It recommends videos for each student's field and level, writes study notes and quizzes **strictly from what is said in each video**, adapts quiz difficulty to the student's own scores, tracks weak topics, and includes an AI assistant that knows the student's progress and can answer questions about the videos they watched.
 
 **Live demo:** <https://ai-learning-platform-ndjy.vercel.app>
@@ -70,6 +72,28 @@ If none works, the student sees a clear message, including when YouTube blocked 
 
 - **Quizzes:** every question carries an evidence quote. A question whose quote doesn't match the transcript is discarded.
 - **Video answers:** the "From the video" part is only shown when its supporting quotes match the transcript. Otherwise the assistant says the teacher didn't explain it and gives a separately labelled general answer.
+
+### Retrieval for video questions (RAG)
+
+Short transcripts are sent to the model whole. Long ones are split into overlapping 300-word passages, and only the passages most relevant to the student's question (up to ~14,000 characters, kept in video order) are sent:
+
+1. **Semantic retrieval:** passages and the question are embedded with Gemini (`gemini-embedding-001`, 768 dimensions) and ranked by cosine similarity. Passage vectors are cached in memory.
+2. **Keyword retrieval:** IDF-weighted term overlap. This is the automatic fallback when there is no `GEMINI_API_KEY` or the embedding API fails, so answering never stops.
+3. **Hybrid:** both rankings merged with reciprocal-rank fusion.
+
+`RETRIEVAL_MODE` picks the mode (default `semantic`, the best in the evaluation below).
+
+### Evaluation
+
+`python -m eval.run` scores retrieval on 40 questions over 8 long lecture videos. Each question was written from one random passage **in different words from the passage**. The full method is in [`eval/REPORT.md`](eval/REPORT.md).
+
+| Mode | Hit@1 | Hit@3 | MRR | Answer passage reaches the model |
+|---|---|---|---|---|
+| Keyword (previous) | 30.0% | 62.5% | 0.487 | 82.5% |
+| **Semantic (default)** | **52.5%** | **80.0%** | **0.695** | **97.5%** |
+| Hybrid | 42.5% | 77.5% | 0.614 | 92.5% |
+
+Rebuild the question set with `python -m eval.build_dataset`. Transcripts are cached in `eval/.cache/` and not committed.
 
 ### Quiz levels
 
@@ -194,7 +218,8 @@ All settings live in `.env` (copy `.env.example`). Never commit `.env`.
 | `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME` | Yes | Database connection |
 | `DB_POOL_SIZE` | No | Connections each server copy keeps open (default 10; use 2 on a free hosted database) |
 | `GROQ_API_KEY` | Yes | Notes, quizzes, assistant, Whisper speech-to-text |
-| `GEMINI_API_KEY` | Recommended | AI fallback, images and scanned PDFs, video transcription |
+| `GEMINI_API_KEY` | Recommended | AI fallback, images and scanned PDFs, video transcription, semantic retrieval embeddings |
+| `RETRIEVAL_MODE` | Optional | `semantic` (default), `hybrid` or `keyword`: how passages are chosen for video questions |
 | `YOUTUBE_API_KEY` | Yes | Video search and details |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Optional | Sign in with Google |
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | Optional | Sign in with GitHub |
@@ -300,7 +325,16 @@ The unit tests replace the database and AI calls with fakes, so they need no dat
 python -m unittest discover tests -v
 ```
 
-They cover transcript validation, quiz grounding, scoring and levels, adaptive difficulty, learning curves, the MoE gate and experts, topic mapping, evaluation metrics and password hashing.
+They cover transcript validation, quiz grounding, scoring and levels, adaptive difficulty, learning curves, the MoE gate and experts, topic mapping, evaluation metrics, password hashing, and keyword / semantic / hybrid retrieval (54 tests). GitHub Actions runs them on every push, then builds the Docker image.
+
+## Running with Docker
+
+```bash
+cp .env.example .env      # add your API keys
+docker compose up --build
+```
+
+This starts MySQL 8 and the app at <http://localhost:8000>. The database schema is applied automatically on start.
 
 ---
 
