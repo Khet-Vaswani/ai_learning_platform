@@ -7,6 +7,7 @@
 
 import json
 import math
+import os
 import re
 from collections import Counter
 
@@ -67,35 +68,86 @@ def pick_watched_video(message: str, watched: list):
     return best
 
 
-def relevant_passages(transcript: str, question: str, max_chars: int = MAX_TRANSCRIPT_CHARS) -> str:
+RRF_K = 60   # reciprocal-rank-fusion constant (standard value from Cormack et al., 2009)
+# semantic | hybrid | keyword. Semantic scored best in eval/REPORT.md; without embeddings every mode
+# falls back to keyword retrieval, so the app works with no Gemini key.
+RETRIEVAL_MODE = os.getenv('RETRIEVAL_MODE', 'semantic')
+
+
+def split_passages(transcript: str) -> list:
+    """Overlapping passages of PASSAGE_WORDS words, PASSAGE_STEP words apart, in video order."""
+    words = transcript.split()
+    return [' '.join(words[i:i + PASSAGE_WORDS]) for i in range(0, len(words), PASSAGE_STEP)]
+
+
+def keyword_scores(passages: list, question: str) -> list:
+    """IDF-weighted overlap between the question's terms and each passage (term counts capped at 3)."""
+    counts = [Counter(_terms(p)) for p in passages]
+    asked = set(_terms(question))
+    doc_freq = {t: sum(1 for c in counts if t in c) for t in asked}
+    return [sum(math.log(1 + len(passages) / doc_freq[t]) * min(c[t], 3) for t in asked if doc_freq[t])
+            for c in counts]
+
+
+def semantic_scores(passages: list, question: str, embed=None):
+    """Cosine similarity of each passage to the question, or None if embeddings are unavailable."""
+    if embed is None:
+        from app.ai.embeddings import embed_texts as embed
+    doc_vecs = embed(passages, 'RETRIEVAL_DOCUMENT')
+    query = embed([question], 'RETRIEVAL_QUERY')
+    if not doc_vecs or not query:
+        return None
+    q = query[0]
+    return [sum(x * y for x, y in zip(v, q)) for v in doc_vecs]
+
+
+def rank_passages(passages: list, question: str, mode: str = 'hybrid', embed=None):
+    """
+    Passage indices, best first, or None when there is no signal at all
+    (no keyword matches and no embeddings).
+      keyword  – term overlap only
+      semantic – embedding similarity only (keyword if embeddings are unavailable)
+      hybrid   – both rankings merged with reciprocal-rank fusion
+    """
+    order = range(len(passages))
+    kw = keyword_scores(passages, question)
+    kw_rank = sorted(order, key=lambda i: kw[i], reverse=True) if any(kw) else None
+
+    sem = None if mode == 'keyword' else semantic_scores(passages, question, embed)
+    if sem is None:
+        return kw_rank
+    sem_rank = sorted(order, key=lambda i: sem[i], reverse=True)
+    if mode == 'semantic' or kw_rank is None:
+        return sem_rank
+
+    fused = [0.0] * len(passages)
+    for rank in (kw_rank, sem_rank):
+        for position, i in enumerate(rank):
+            fused[i] += 1.0 / (RRF_K + position + 1)
+    return sorted(order, key=lambda i: fused[i], reverse=True)
+
+
+def relevant_passages(transcript: str, question: str, max_chars: int = MAX_TRANSCRIPT_CHARS,
+                      mode: str = None, embed=None) -> str:
     """Whole transcript if it fits, otherwise the passages that best match the question, in video order."""
     if len(transcript) <= max_chars:
         return transcript
 
-    words = transcript.split()
-    passages = [words[i:i + PASSAGE_WORDS] for i in range(0, len(words), PASSAGE_STEP)]
-    counts = [Counter(_terms(' '.join(p))) for p in passages]
-    asked = set(_terms(question))
-    doc_freq = {t: sum(1 for c in counts if t in c) for t in asked}
-
-    def score(i):
-        return sum(math.log(1 + len(passages) / doc_freq[t]) * min(counts[i][t], 3)
-                   for t in asked if doc_freq[t])
-
-    ranked = sorted(range(len(passages)), key=score, reverse=True)
-    # Nothing matched (e.g. "what is this video about?"): spread evenly across the video
-    if not any(score(i) for i in ranked):
+    passages = split_passages(transcript)
+    ranked = rank_passages(passages, question, mode or RETRIEVAL_MODE, embed)
+    # No signal (e.g. "what is this video about?" without embeddings): spread evenly across the video
+    if ranked is None:
         stride = max(1, len(passages) // 8)
         ranked = list(range(0, len(passages), stride))
 
     chosen, used = [], 0
     for i in ranked:
-        size = len(' '.join(passages[i]))
+        size = len(passages[i])
         if used + size > max_chars:
             continue
         chosen.append(i)
         used += size
-    return '\n[...]\n'.join(' '.join(passages[i]) for i in sorted(chosen))
+    return '\n[...]\n'.join(passages[i] for i in sorted(chosen))
 
 
 def _build_prompt(question: str, history: list, title: str, passages: str) -> str:

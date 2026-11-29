@@ -1,0 +1,282 @@
+[
+  {
+    "video_id": "33PsCr15T9o",
+    "title": "Biology 1010 Lecture 8 Photosynthesis",
+    "question": "Why is it generally cooler to wear light-colored clothing on a hot day compared to dark-colored clothing?",
+    "gold_passage": 7,
+    "num_passages": 32
+  },
+  {
+    "video_id": "33PsCr15T9o",
+    "title": "Biology 1010 Lecture 8 Photosynthesis",
+    "question": "How do plants convert light into the chemical energy they store?",
+    "gold_passage": 1,
+    "num_passages": 32
+  },
+  {
+    "video_id": "33PsCr15T9o",
+    "title": "Biology 1010 Lecture 8 Photosynthesis",
+    "question": "Which specific energy-carrying molecule is produced by the first photosystem in the light-dependent reactions?",
+    "gold_passage": 17,
+    "num_passages": 32
+  },
+  {
+    "video_id": "33PsCr15T9o",
+    "title": "Biology 1010 Lecture 8 Photosynthesis",
+    "question": "How do the light‑absorbing molecules transfer the energy they capture to a central protein complex that can be used for further reactions?",
+    "gold_passage": 15,
+    "num_passages": 32
+  },
+  {
+    "video_id": "33PsCr15T9o",
+    "title": "Biology 1010 Lecture 8 Photosynthesis",
+    "question": "Why is the second stage of the light-dependent process named 'Photosystem I' even though it occurs after the second stage?",
+    "gold_passage": 14,
+    "num_passages": 32
+  },
+  {
+    "video_id": "stwkOdET2jI",
+    "title": "2022 - 05 - Operating Systems - CPU Process Scheduling",
+    "question": "What is the specific metric used to measure the total duration from when a task begins until it finishes, and why is it important to keep this value low?",
+    "gold_passage": 8,
+    "num_passages": 44
+  },
+  {
+    "video_id": "stwkOdET2jI",
+    "title": "2022 - 05 - Operating Systems - CPU Process Scheduling",
+    "question": "What is the primary reason why the system needs to save the current execution context before loading a new one?",
+    "gold_passage": 6,
+    "num_passages": 44
+  },
+  {
+    "video_id": "stwkOdET2jI",
+    "title": "2022 - 05 - Operating Systems - CPU Process Scheduling",
+    "question": "Where can I find the lecture material to review after class?",
+    "gold_passage": 43,
+    "num_passages": 44
+  },
+  {
+    "video_id": "stwkOdET2jI",
+    "title": "2022 - 05 - Operating Systems - CPU Process Scheduling",
+    "question": "What priority level should student tasks have compared to system and interactive tasks?",
+    "gold_passage": 34,
+    "num_passages": 44
+  },
+  {
+    "video_id": "stwkOdET2jI",
+    "title": "2022 - 05 - Operating Systems - CPU Process Scheduling",
+    "question": "What distinguishes the scenarios where a task voluntarily stops using the processor from those where the system forces it to stop?",
+    "gold_passage": 5,
+    "num_passages": 44
+  },
+  {
+    "video_id": "_OkTw766oCs",
+    "title": "1. Introduction and Supply &amp; Demand",
+    "question": "Does the fact that people have a constant need for organs create a moral argument against allowing their sale?",
+    "gold_passage": 18,
+    "num_passages": 27
+  },
+  {
+    "video_id": "_OkTw766oCs",
+    "title": "1. Introduction and Supply &amp; Demand",
+    "question": "Why did the bidding amount increase to such an extremely high level in the kidney auction?",
+    "gold_passage": 13,
+    "num_passages": 27
+  },
+  {
+    "video_id": "_OkTw766oCs",
+    "title": "1. Introduction and Supply &amp; Demand",
+    "question": "Is it acceptable to interrupt the lecture to ask for clarification when the professor’s handwriting is hard to read?",
+    "gold_passage": 1,
+    "num_passages": 27
+  },
+  {
+    "video_id": "_OkTw766oCs",
+    "title": "1. Introduction and Supply &amp; Demand",
+    "question": "What are the main subjects the instructor plans to discuss today?",
+    "gold_passage": 0,
+    "num_passages": 27
+  },
+  {
+    "video_id": "_OkTw766oCs",
+    "title": "1. Introduction and Supply &amp; Demand",
+    "question": "According to the instructor, what is the primary focus of the microeconomics course regarding how people and businesses act?",
+    "gold_passage": 2,
+    "num_passages": 27
+  },
+  {
+    "video_id": "oduZsA0Tk58",
+    "title": "8.01x - Lect 6 - Newton&#39;s Laws",
+    "question": "If a ball is held stationary in your hand, why is the total force acting on it equal to zero even though gravity is pulling it downward?",
+    "gold_passage": 6,
+    "num_passages": 27
+  },
+  {
+    "video_id": "oduZsA0Tk58",
+    "title": "8.01x - Lect 6 - Newton&#39;s Laws",
+    "question": "Does the relationship between force, mass, and acceleration depend on how fast an object is currently moving?",
+    "gold_passage": 7,
+    "num_passages": 27
+  },
+  {
+    "video_id": "oduZsA0Tk58",
+    "title": "8.01x - Lect 6 - Newton&#39;s Laws",
+    "question": "According to the lecture, how far does the planet shift when a ball is dropped, and what physical principle explains this movement?",
+    "gold_passage": 16,
+    "num_passages": 27
+  },
+  {
+    "video_id": "oduZsA0Tk58",
+    "title": "8.01x - Lect 6 - Newton&#39;s Laws",
+    "question": "If the suspended object has a mass of 4 kilograms, what are the resulting tension values for the two supporting cables?",
+    "gold_passage": 19,
+    "num_passages": 27
+  },
+  {
+    "video_id": "oduZsA0Tk58",
+    "title": "8.01x - Lect 6 - Newton&#39;s Laws",
+    "question": "Why do moving objects in our everyday lives eventually stop instead of continuing to move forever in a straight line?",
+    "gold_passage": 0,
+    "num_passages": 27
+  },
+  {
+    "video_id": "q8gdBn9RPeI",
+    "title": "Lecture 44: Linked List &amp; its types - Singly, Doubly, Circular etc.",
+    "question": "What specific steps are required to add a new item into a circular structure when the list is currently empty?",
+    "gold_passage": 35,
+    "num_passages": 43
+  },
+  {
+    "video_id": "q8gdBn9RPeI",
+    "title": "Lecture 44: Linked List &amp; its types - Singly, Doubly, Circular etc.",
+    "question": "What steps are required to insert a new element at a specific position in a singly linked list?",
+    "gold_passage": 12,
+    "num_passages": 43
+  },
+  {
+    "video_id": "q8gdBn9RPeI",
+    "title": "Lecture 44: Linked List &amp; its types - Singly, Doubly, Circular etc.",
+    "question": "What specific practice problems are recommended for interview preparation?",
+    "gold_passage": 41,
+    "num_passages": 43
+  },
+  {
+    "video_id": "q8gdBn9RPeI",
+    "title": "Lecture 44: Linked List &amp; its types - Singly, Doubly, Circular etc.",
+    "question": "What steps are needed to insert a new element before a specific element in a sequence of connected elements?",
+    "gold_passage": 34,
+    "num_passages": 43
+  },
+  {
+    "video_id": "q8gdBn9RPeI",
+    "title": "Lecture 44: Linked List &amp; its types - Singly, Doubly, Circular etc.",
+    "question": "What needs to be considered when adding the first node to an empty linked structure?",
+    "gold_passage": 26,
+    "num_passages": 43
+  },
+  {
+    "video_id": "QGlvPRipTHY",
+    "title": "Heart Anatomy, Blood Flow, Cardiac Cycle, &amp; Electrical Conduction Comprehensive Review",
+    "question": "Which specific valve allows oxygen-rich blood to move from the upper left chamber into the lower left chamber of the heart?",
+    "gold_passage": 28,
+    "num_passages": 68
+  },
+  {
+    "video_id": "QGlvPRipTHY",
+    "title": "Heart Anatomy, Blood Flow, Cardiac Cycle, &amp; Electrical Conduction Comprehensive Review",
+    "question": "Why does blood move from the vessel that normally carries it to the lungs into the main artery before birth?",
+    "gold_passage": 57,
+    "num_passages": 68
+  },
+  {
+    "video_id": "QGlvPRipTHY",
+    "title": "Heart Anatomy, Blood Flow, Cardiac Cycle, &amp; Electrical Conduction Comprehensive Review",
+    "question": "What is the specific purpose of the upper heart chambers contracting during the systole phase?",
+    "gold_passage": 35,
+    "num_passages": 68
+  },
+  {
+    "video_id": "QGlvPRipTHY",
+    "title": "Heart Anatomy, Blood Flow, Cardiac Cycle, &amp; Electrical Conduction Comprehensive Review",
+    "question": "Where exactly on the chest should a nurse place their fingers to check the strongest heartbeat before administering certain drugs?",
+    "gold_passage": 0,
+    "num_passages": 68
+  },
+  {
+    "video_id": "QGlvPRipTHY",
+    "title": "Heart Anatomy, Blood Flow, Cardiac Cycle, &amp; Electrical Conduction Comprehensive Review",
+    "question": "How is heart dominance determined by the source of a specific artery?",
+    "gold_passage": 20,
+    "num_passages": 68
+  },
+  {
+    "video_id": "4b4MUYve_U8",
+    "title": "Stanford CS229: Machine Learning - Linear Regression and Gradient Descent |  Lecture 2 (Autumn 2018)",
+    "question": "How does the instructor compare the calculation of the derivative for the trace of a matrix product to standard single-variable calculus?",
+    "gold_passage": 44,
+    "num_passages": 51
+  },
+  {
+    "video_id": "4b4MUYve_U8",
+    "title": "Stanford CS229: Machine Learning - Linear Regression and Gradient Descent |  Lecture 2 (Autumn 2018)",
+    "question": "What is the primary drawback of the optimization method that processes the complete dataset simultaneously?",
+    "gold_passage": 27,
+    "num_passages": 51
+  },
+  {
+    "video_id": "4b4MUYve_U8",
+    "title": "Stanford CS229: Machine Learning - Linear Regression and Gradient Descent |  Lecture 2 (Autumn 2018)",
+    "question": "Does the error surface for this specific model contain multiple local minimums, or is it shaped like a single bowl?",
+    "gold_passage": 21,
+    "num_passages": 51
+  },
+  {
+    "video_id": "4b4MUYve_U8",
+    "title": "Stanford CS229: Machine Learning - Linear Regression and Gradient Descent |  Lecture 2 (Autumn 2018)",
+    "question": "When the input variables are normalized to a range of -1 to 1, what initial value does the instructor recommend for the learning rate?",
+    "gold_passage": 17,
+    "num_passages": 51
+  },
+  {
+    "video_id": "4b4MUYve_U8",
+    "title": "Stanford CS229: Machine Learning - Linear Regression and Gradient Descent |  Lecture 2 (Autumn 2018)",
+    "question": "Why do we include a one-half factor in the expression we try to minimize when fitting a line to house price data?",
+    "gold_passage": 9,
+    "num_passages": 51
+  },
+  {
+    "video_id": "QwRKWsvhZGE",
+    "title": "16. Recognizing Functional Groups",
+    "question": "Why is boron particularly well-suited for forming these specific multi-atom connections compared to other elements like lithium?",
+    "gold_passage": 13,
+    "num_passages": 33
+  },
+  {
+    "video_id": "QwRKWsvhZGE",
+    "title": "16. Recognizing Functional Groups",
+    "question": "Why does the topmost orbital resemble hydrogen more than fluorine, while the lower ones resemble fluorine?",
+    "gold_passage": 21,
+    "num_passages": 33
+  },
+  {
+    "video_id": "QwRKWsvhZGE",
+    "title": "16. Recognizing Functional Groups",
+    "question": "Why is the antibonding orbital of a carbonyl group considered unusually low in energy compared to other double bonds?",
+    "gold_passage": 6,
+    "num_passages": 33
+  },
+  {
+    "video_id": "QwRKWsvhZGE",
+    "title": "16. Recognizing Functional Groups",
+    "question": "Is the reactivity of a carbon-carbon double bond primarily driven by its ability to accept or donate electrons, and what is the underlying reason for this preference?",
+    "gold_passage": 5,
+    "num_passages": 33
+  },
+  {
+    "video_id": "QwRKWsvhZGE",
+    "title": "16. Recognizing Functional Groups",
+    "question": "Why is the interaction between the fluorine p-orbital and the carbon-hydrogen bonds described as antibonding?",
+    "gold_passage": 24,
+    "num_passages": 33
+  }
+]
